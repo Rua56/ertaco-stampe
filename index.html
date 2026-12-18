@@ -488,7 +488,7 @@
           <!-- Tasto di acquisto: bloccato dal countdown fino alle 18:00 di
                giovedì 17 dicembre 2026 (Europe/Rome), poi collegato al link
                di pagamento nella costante STRIPE_PAYMENT_LINK in fondo. -->
-          <a class="btn btn-ember btn-buy" id="stripe-buy" href="https://buy.stripe.com/00w7sM9Lt629263f7I4ZG00" target="_blank" rel="noopener" data-stripe-buy>
+          <a class="btn btn-ember btn-buy" id="stripe-buy" href="https://buy.stripe.com/00w7sM9Lt629263f7I4ZG00" target="_blank" rel="noopener" data-stripe-buy data-goatcounter-click="click-stripe" data-goatcounter-title="Click tasto Stripe">
             <span id="stripe-buy-label">Paga con carta · Stripe · €50</span>
           </a>
         </div>
@@ -747,5 +747,28 @@
   });
 })();
 </script>
+<!-- Contatore visite GoatCounter (invisibile): conta solo la landing
+     pubblicata su rua56.github.io/ertaco-stampe/, nessun altro sito. -->
+<script>
+window.goatcounter = {
+  no_onload: !(
+    location.hostname === 'rua56.github.io' &&
+    (location.pathname === '/ertaco-stampe/' ||
+     location.pathname === '/ertaco-stampe/index.html')
+  )
+};
+</script>
+<script>
+// Fuori dalla landing pubblicata non registrare nemmeno i click Stripe.
+if (window.goatcounter.no_onload) {
+  var stripeBuy = document.getElementById('stripe-buy');
+  if (stripeBuy) {
+    stripeBuy.removeAttribute('data-goatcounter-click');
+    stripeBuy.removeAttribute('data-goatcounter-title');
+  }
+}
+</script>
+<script data-goatcounter="https://ertaco-stampe.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
